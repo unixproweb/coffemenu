@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panel · CAFÉ/9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--pn:#fff;--bd:#e7e7ec;--tx:#0e0e13;--mt:#6c6c78;--ac:#4f46e5;--ach:#4338ca;--dg:#d92d20;--ok:#12805c;--r:10px;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+h1{font-size:22px;font-weight:700;letter-spacing:-.02em}h2{font-size:14px;font-weight:600}h3{font-size:16px;font-weight:600}
+.sub,.mut{color:var(--mt)}.mut{font-size:12.5px}
+.hide{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--bd);background:var(--pn);font-weight:500;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:#f1f1f5}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pri:hover{background:var(--ach)}
+.btn.dng{background:var(--dg);border-color:var(--dg);color:#fff}.btn.dng:hover{background:#b42318}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}.btn.gh{border-color:transparent;background:none}.btn.gh:hover{background:#efeff3}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 11px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+textarea{resize:vertical;min-height:76px}input[type=color]{padding:2px;height:38px;cursor:pointer}input[type=file]{padding:6px}
+label.f{display:block;font-weight:500;font-size:13px;margin-bottom:5px}
+.fld{margin-bottom:14px}.fld .err{color:var(--dg);font-size:12px;margin-top:4px;min-height:0}.fld.bad input,.fld.bad select,.fld.bad textarea{border-color:var(--dg)}
+/* login */
+#login,#claim{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lc{width:100%;max-width:380px;background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(15,15,25,.06)}
+.lc .lg{height:34px;margin-bottom:18px;display:block}.lc h1{margin-bottom:4px}.lc .sub{margin-bottom:18px}
+.tabs{display:flex;background:#efeff3;border-radius:9px;padding:3px;margin-bottom:16px}.tabs button{flex:1;height:32px;border-radius:7px;font-weight:500;color:var(--mt)}.tabs button.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.msg{font-size:13px;margin-top:12px;padding:9px 11px;border-radius:8px;background:#fef3f2;color:#b42318}.msg.ok{background:#ecfdf3;color:var(--ok)}
+/* app */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+aside{background:var(--pn);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-weight:700}.brand img{height:26px}.brand small{display:block;font-weight:500;color:var(--mt);font-size:11.5px}
+nav a{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;text-decoration:none;color:var(--mt);font-weight:500}
+nav a svg{width:17px;height:17px;flex:none}nav a:hover{background:#f1f1f5;color:var(--tx)}nav a.on{background:#eeeefd;color:var(--ac)}
+.me{margin-top:auto;border-top:1px solid var(--bd);padding:12px 8px 0;font-size:12.5px;word-break:break-all}.me .btn{margin-top:8px;width:100%}
+main{padding:28px 32px 60px;max-width:1180px;width:100%;min-width:0}
+.top{display:none}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:16px}.card .k{color:var(--mt);font-size:12.5px;font-weight:500}.card .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.pnl{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:14px}.pnl h2{margin-bottom:12px}
+.rc{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}.rc:first-of-type{border-top:0}.rc .t{flex:1;min-width:0}.rc .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa{display:flex;flex-direction:column;gap:8px}.qa .btn{justify-content:flex-start}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tb input{max-width:260px}.tb select{width:auto;min-width:150px}.tb .sp{flex:1}
+.tw{background:var(--pn);border:1px solid var(--bd);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;font-weight:500;color:var(--mt);padding:10px 14px;background:#fafafb;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--bd);vertical-align:middle}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fafafc}
+.th{width:60px}.th img,.ph0{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#eeeef2;display:block}.ph0{display:grid;place-items:center;color:var(--mt);font-size:11px}
+td.nm{min-width:180px}td.nm b{display:block}td.nm .mut{max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac{text-align:right;white-space:nowrap}.pr{font-variant-numeric:tabular-nums;font-weight:600}
+.sw{position:relative;display:inline-block;width:36px;height:20px}.sw input{opacity:0;width:0;height:0;position:absolute}.sw i{position:absolute;inset:0;background:#d4d4dc;border-radius:99px;transition:.2s;cursor:pointer}.sw i:before{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}.sw input:checked+i{background:var(--ok)}.sw input:checked+i:before{transform:translateX(16px)}.sw input:focus-visible+i{box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+.star{font-size:19px;color:#c9c9d2;line-height:1}.star.on{color:#f5a524}
+.bdg{display:inline-block;font-size:11.5px;font-weight:500;padding:2px 8px;border-radius:99px;background:#efeff3;color:var(--mt)}.bdg.ok{background:#ecfdf3;color:var(--ok)}.bdg.off{background:#fef3f2;color:#b42318}
+.empty{padding:36px;text-align:center;color:var(--mt)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{background:var(--pn);border:1px solid var(--bd);border-radius:12px;overflow:hidden}.pc img,.pc .ph0{width:100%;height:170px;border-radius:0;object-fit:cover}.pc .b{padding:10px 12px}.pc .b b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc .row{display:flex;gap:6px;margin-top:8px}
+.lib{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--bd)}.lib:first-child{border-top:0}.lib img{width:48px;height:48px;border-radius:8px;object-fit:cover}.lib .t{flex:1;min-width:0}.lib .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.cr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--bd)}.cr:first-child{border-top:0}.cr .t{flex:1;min-width:0}.cr .t b{font-weight:600}.mv{display:flex;flex-direction:column}.mv button{height:15px;line-height:1;color:var(--mt);font-size:11px}.mv button:disabled{opacity:.25;cursor:default}
+/* modal & toast */
+.mo{position:fixed;inset:0;background:rgba(14,14,19,.45);display:grid;place-items:center;padding:16px;z-index:50;animation:fi .15s}
+.md{background:#fff;border-radius:14px;width:100%;max-width:440px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:up .2s}.md.w{max-width:640px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--bd)}.mh .x{width:28px;height:28px;border-radius:6px;color:var(--mt)}.mh .x:hover{background:#efeff3}
+.mb{padding:20px;overflow:auto}.mt{margin-bottom:16px}.fa{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fg .full{grid-column:1/-1}
+.ph-prev{display:flex;gap:14px;align-items:center}.ph-prev img,.ph-prev .ph0{width:84px;height:84px;border-radius:10px;object-fit:cover;flex:none}
+.chk{display:flex;align-items:center;gap:10px;margin-bottom:10px}.chk span{font-weight:500}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.ts{background:#0e0e13;color:#fff;padding:11px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:up .2s;max-width:340px}.ts.err{background:#b42318}.ts.ok:before{content:"✓ ";color:#7ee2b8}
+@keyframes fi{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:40;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.2)}body.nav aside{transform:none}
+ .top{display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:30}.top img{height:24px}.top b{flex:1}
+ main{padding:18px 14px 60px}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hm{display:none}
+ .fg{grid-template-columns:1fr}.ac .btn.sm{padding:0 8px}td.nm .mut,td.ac,th:last-child{display:none}td.nm{cursor:pointer}td,th{padding:10px 10px}.tb input{max-width:none;flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<section id="login" class="hide"><div class="lc">
+ <img class="lg" src="/img/logo.png" alt="CAFÉ/9">
+ <h1>Panel administrativo</h1><p class="sub">Accede para gestionar tu menú digital.</p>
+ <div class="tabs"><button class="on" data-m="in">Entrar</button><button data-m="up">Crear cuenta</button></div>
+ <form id="lf" novalidate>
+  <div class="fld"><label class="f" for="le">Correo electrónico</label><input id="le" type="email" autocomplete="email" required></div>
+  <div class="fld"><label class="f" for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" minlength="8" required></div>
+  <button class="btn pri" id="lb" style="width:100%;height:40px">Entrar</button>
+  <div id="lm" class="msg hide"></div>
+ </form>
+</div></section>
+
+<section id="claim" class="hide"><div class="lc">
+ <img class="lg" src="/img/logo.png" alt="CAFÉ/9">
+ <h1 id="ct">Tu cuenta no es administradora</h1><p class="sub" id="cs"></p>
+ <button class="btn pri hide" id="cb" style="width:100%;height:40px">Activar como administrador</button>
+ <button class="btn" id="co" style="width:100%;height:40px;margin-top:8px">Cerrar sesión</button>
+ <div id="cm" class="msg hide"></div>
+</div></section>
+
+<div id="app" class="app hide">
+ <div class="top"><button class="btn sm" id="burger" aria-label="Menú">☰</button><b>Panel CAFÉ/9</b></div>
+ <aside>
+  <div class="brand"><img src="/img/logo.png" alt=""><div>CAFÉ/9<small>Panel administrativo</small></div></div>
+  <nav id="nav"></nav>
+  <div class="me"><div class="mut">Sesión iniciada</div><div id="who"></div><button class="btn sm" id="out">Cerrar sesión</button></div>
+ </aside>
+ <main id="view"></main>
+</div>
+
+<script src="/admin/supabase.js"></script>
+<script>
+const SB_URL="https://ozosxmorpjcijyxtxake.supabase.co",SB_KEY="sb_publishable_7M3g2FRsbRdGLSx9zjIfiQ_hwf8HWIe",BUCKET="menu-photos";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n).toLocaleString("es-MX",{minimumFractionDigits:Number(n)%1?2:0,maximumFractionDigits:2});
+const TAGS={vendido:"Más vendido",favorito:"Favorito de la casa",nuevo:"Nuevo",limitada:"Edición limitada"};
+const S={cats:[],prods:[],user:null,profile:null,f:{q:"",cat:"",st:""}};
+const IC={inicio:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',productos:'<path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/>',categorias:'<path d="M4 6h16M4 12h16M4 18h10"/>',fotos:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',config:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'};
+const NAV=[["inicio","Inicio"],["productos","Productos"],["categorias","Categorías"],["fotos","Fotografías"],["config","Configuración"]];
+
+/* ---------- utilidades ---------- */
+function toast(m,t="ok"){const e=document.createElement("div");e.className="ts "+t;e.textContent=m;$("#toasts").appendChild(e);setTimeout(()=>e.remove(),t==="err"?5500:3000)}
+function fail(e){console.error(e);const m=e&&e.message||String(e);
+ if(e&&e.code==="23503")return"No se puede eliminar: tiene productos asociados.";
+ if(e&&(e.code==="42501"||/row-level security|permission denied/i.test(m)))return"No tienes permiso para esta acción.";
+ if(e&&e.code==="23505")return"Ya existe un registro con ese nombre.";
+ if(e&&e.code==="23514")return"Algún dato no es válido. Revisa los campos.";
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return"Sin conexión con el servidor. Intenta de nuevo.";
+ if(/Invalid login/i.test(m))return"Correo o contraseña incorrectos.";
+ if(/already registered/i.test(m))return"Ese correo ya está registrado. Usa «Entrar».";
+ if(/Email not confirmed/i.test(m))return"Confirma tu correo antes de entrar (revisa tu bandeja).";
+ return m}
+async function q(p){const r=await p;if(r.error)throw r.error;return r.data}
+function modal(title,body,o={}){const m=document.createElement("div");m.className="mo";m.innerHTML=`<div class="md${o.wide?" w":""}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button class="x" aria-label="Cerrar">✕</button></div><div class="mb">${body}</div></div>`;document.body.appendChild(m);const close=()=>m.remove();m.addEventListener("mousedown",e=>{if(e.target===m)close()});$(".x",m).onclick=close;if(o.onMount)o.onMount(m,close);return{m,close}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const l=$$(".mo").pop();if(l)l.remove()}});
+function confirmBox(title,text,ok="Eliminar"){return new Promise(res=>{const{m,close}=modal(title,`<p class="mt">${esc(text)}</p><div class="fa"><button class="btn" data-n>Cancelar</button><button class="btn dng" data-y>${esc(ok)}</button></div>`);$("[data-n]",m).onclick=()=>{close();res(false)};$("[data-y]",m).onclick=()=>{close();res(true)};$("[data-n]",m).focus()})}
+const slugify=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const catName=id=>(S.cats.find(c=>c.id===id)||{}).name||"—";
+const storagePath=u=>{const k="/storage/v1/object/public/"+BUCKET+"/";const i=(u||"").indexOf(k);return i<0?null:decodeURIComponent(u.slice(i+k.length).split("?")[0])};
+const thumb=u=>u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<div class="ph0">Sin foto</div>`;
+async function shrink(file){let blob=file,type=file.type;try{const bm=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));if(b&&(b.size<file.size||s<1)){blob=b;type="image/jpeg"}}catch(e){}return{blob,type,ext:type==="image/png"?"png":type==="image/webp"?"webp":"jpg"}}
+function checkFile(f){if(!["image/jpeg","image/png","image/webp"].includes(f.type))return"Usa una imagen JPG, PNG o WebP.";if(f.size>12*1024*1024)return"La imagen es demasiado grande (máximo 12 MB).";return""}
+async function uploadPhoto(file){const{blob,type,ext}=await shrink(file);if(blob.size>5*1024*1024)throw new Error("La imagen supera 5 MB incluso después de optimizarla.");const path=`products/${crypto.randomUUID()}.${ext}`;const r=await sb.storage.from(BUCKET).upload(path,blob,{contentType:type,cacheControl:"31536000",upsert:false});if(r.error)throw r.error;return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl}
+async function dropOldPhoto(url,exceptId){const p=storagePath(url);if(!p)return;if(S.prods.some(x=>x.image_url===url&&x.id!==exceptId))return;try{await sb.storage.from(BUCKET).remove([p])}catch(e){}}
+async function load(){const[c,p]=await Promise.all([q(sb.from("menu_categories").select("*").order("sort_order").order("name")),q(sb.from("menu_products").select("*").order("sort_order").order("name"))]);S.cats=c;const ci={};c.forEach((x,i)=>ci[x.id]=i);S.prods=p.sort((x,y)=>(ci[x.category_id]??99)-(ci[y.category_id]??99)||x.sort_order-y.sort_order||x.name.localeCompare(y.name))}
+
+/* ---------- sesión ---------- */
+function show(id){["login","claim","app"].forEach(x=>$("#"+x).classList.toggle("hide",x!==id))}
+function say(el,t,ok){el.textContent=t;el.className="msg"+(ok?" ok":"");}
+let mode="in";
+$$(".tabs button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));$("#lb").textContent=mode==="in"?"Entrar":"Crear cuenta";$("#lp").autocomplete=mode==="in"?"current-password":"new-password";$("#lm").classList.add("hide")});
+$("#lf").addEventListener("submit",async e=>{e.preventDefault();const em=$("#le").value.trim(),pw=$("#lp").value,m=$("#lm");m.classList.add("hide");
+ if(!/^\S+@\S+\.\S+$/.test(em))return say(m,"Escribe un correo válido.")||m.classList.remove("hide");
+ if(pw.length<8)return say(m,"La contraseña debe tener al menos 8 caracteres.")||m.classList.remove("hide");
+ const b=$("#lb");b.disabled=true;
+ try{if(mode==="in"){await q(sb.auth.signInWithPassword({email:em,password:pw}))}
+  else{const d=await q(sb.auth.signUp({email:em,password:pw}));if(!d.session){say(m,"Cuenta creada. Revisa tu correo para confirmarla y luego entra.",true);m.classList.remove("hide")}}
+ }catch(err){say(m,fail(err));m.classList.remove("hide")}finally{b.disabled=false}});
+async function afterAuth(session){
+ if(!session){show("login");return}
+ S.user=session.user;
+ try{S.profile=await q(sb.from("admin_profiles").select("*").eq("id",S.user.id).maybeSingle())}catch(e){toast(fail(e),"err")}
+ if(S.profile){try{await load()}catch(e){toast(fail(e),"err")}$("#who").textContent=S.profile.full_name||S.user.email;buildNav();show("app");route();return}
+ let has=true;try{has=await q(sb.rpc("menu_has_admin"))}catch(e){}
+ $("#ct").textContent=has?"Tu cuenta no tiene acceso":"Configura el primer administrador";
+ $("#cs").textContent=has?`Entraste como ${S.user.email}, pero esta cuenta no es administradora. Pide acceso al dueño del menú.`:`Entraste como ${S.user.email}. Aún no hay administradores: activa esta cuenta para gestionar el menú.`;
+ $("#cb").classList.toggle("hide",has);$("#cm").classList.add("hide");show("claim")}
+$("#cb").onclick=async()=>{const b=$("#cb");b.disabled=true;try{await q(sb.rpc("claim_first_admin"));toast("Cuenta activada como administrador");const{data}=await sb.auth.getSession();afterAuth(data.session)}catch(e){say($("#cm"),fail(e));$("#cm").classList.remove("hide")}finally{b.disabled=false}};
+$("#co").onclick=$("#out").onclick=async()=>{await sb.auth.signOut()};
+sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_IN"||ev==="INITIAL_SESSION"){if(S.user&&s&&S.user.id===s.user.id&&!$("#app").classList.contains("hide"))return;setTimeout(()=>afterAuth(s),0)}else if(ev==="SIGNED_OUT"){S.user=S.profile=null;document.body.classList.remove("nav");show("login")}});
+
+/* ---------- navegación ---------- */
+function buildNav(){$("#nav").innerHTML=NAV.map(([k,t])=>`<a href="#/${k}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${t}</a>`).join("")}
+$("#burger").onclick=()=>document.body.classList.toggle("nav");
+$("#nav").addEventListener("click",()=>document.body.classList.remove("nav"));
+function route(){if($("#app").classList.contains("hide"))return;const k=(location.hash.replace(/^#\//,"")||"inicio");const key=VIEWS[k]?k:"inicio";$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k===key));VIEWS[key]();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+const view=$("#view");
+const rerender=()=>route();
+
+/* ---------- Inicio ---------- */
+const card=(k,v,s)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="mut">${s}</div></div>`;
+function vInicio(){
+ const a=S.prods.filter(p=>p.is_active).length,f=S.prods.filter(p=>p.is_featured).length,np=S.prods.filter(p=>!p.image_url).length;
+ const rec=[...S.prods].sort((x,y)=>new Date(y.updated_at)-new Date(x.updated_at)).slice(0,6);
+ view.innerHTML=`<div class="ph"><div><h1>Inicio</h1><p class="sub">Resumen de tu menú digital</p></div><a class="btn" href="/" target="_blank" rel="noopener">Ver menú público ↗</a></div>
+ <div class="cards">${card("Productos",S.prods.length,np?`${np} sin fotografía`:"todos con fotografía")}${card("Disponibles",a,`${S.prods.length-a} ocultos del menú`)}${card("Destacados",f,"marcados como destacados")}${card("Categorías",S.cats.length,`${S.cats.filter(c=>c.is_active).length} activas`)}</div>
+ <div class="grid2"><section class="pnl"><h2>Actividad reciente</h2>${rec.length?rec.map(p=>`<div class="rc"><div class="th">${thumb(p.image_url)}</div><div class="t"><b>${esc(p.name)}</b><span class="mut">${esc(catName(p.category_id))} · ${new Date(p.updated_at).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"})}</span></div><span class="pr">${money(p.price)}</span></div>`).join(""):'<div class="empty">Aún no hay productos.</div>'}</section>
+ <section class="pnl"><h2>Acciones rápidas</h2><div class="qa"><button class="btn pri" data-go="new">＋ Agregar producto</button><a class="btn" href="#/productos">Gestionar productos</a><a class="btn" href="#/categorias">Gestionar categorías</a><a class="btn" href="#/fotos">Gestionar fotografías</a></div></section></div>`;
+ $("[data-go=new]",view).onclick=()=>productForm()}
+
+/* ---------- Productos ---------- */
+function vProductos(){
+ const F=S.f;
+ view.innerHTML=`<div class="ph"><div><h1>Productos</h1><p class="sub">Los cambios se reflejan al instante en el menú público.</p></div><button class="btn pri" id="np">＋ Agregar producto</button></div>
+ <div class="tb"><input id="fq" type="search" placeholder="Buscar producto…" value="${esc(F.q)}" aria-label="Buscar"><select id="fc" aria-label="Categoría"><option value="">Todas las categorías</option>${S.cats.map(c=>`<option value="${c.id}"${F.cat===c.id?" selected":""}>${esc(c.name)}</option>`).join("")}</select><select id="fs" aria-label="Estado"><option value="">Todos los estados</option><option value="on"${F.st==="on"?" selected":""}>Disponibles</option><option value="off"${F.st==="off"?" selected":""}>No disponibles</option><option value="feat"${F.st==="feat"?" selected":""}>Destacados</option></select></div>
+ <div class="tw"><table><thead><tr><th></th><th>Producto</th><th class="hm">Categoría</th><th>Precio</th><th>Disponible</th><th class="hm">Destacado</th><th></th></tr></thead><tbody id="tbd"></tbody></table></div>`;
+ $("#np").onclick=()=>productForm();
+ const draw=()=>{const t=F.q.trim().toLowerCase();const rows=S.prods.filter(p=>(!t||p.name.toLowerCase().includes(t)||(p.description||"").toLowerCase().includes(t))&&(!F.cat||p.category_id===F.cat)&&(!F.st||(F.st==="on"?p.is_active:F.st==="off"?!p.is_active:p.is_featured)));
+  $("#tbd").innerHTML=rows.length?rows.map(p=>`<tr data-id="${p.id}"><td class="th">${thumb(p.image_url)}</td><td class="nm"><b>${esc(p.name)}</b><div class="mut">${esc(p.description)}</div></td><td class="hm"><span class="bdg">${esc(catName(p.category_id))}</span></td><td class="pr">${money(p.price)}</td><td><label class="sw" title="Disponible"><input type="checkbox" data-a="active" aria-label="Disponible"${p.is_active?" checked":""}><i></i></label></td><td class="hm"><button class="star${p.is_featured?" on":""}" data-a="feat" title="Destacado" aria-label="Destacado">★</button></td><td class="ac"><button class="btn sm" data-a="edit">Editar</button> <button class="btn sm gh" data-a="del" style="color:var(--dg)">Eliminar</button></td></tr>`).join(""):`<tr><td colspan="7" class="empty">${S.prods.length?"Ningún producto coincide con los filtros.":"Aún no hay productos. Agrega el primero."}</td></tr>`};
+ draw();
+ $("#fq").oninput=e=>{F.q=e.target.value;draw()};$("#fc").onchange=e=>{F.cat=e.target.value;draw()};$("#fs").onchange=e=>{F.st=e.target.value;draw()};
+ $("#tbd").addEventListener("click",async e=>{const b=e.target.closest("[data-a]"),nmc=e.target.closest("td.nm");if(!b&&!nmc)return;const tr=e.target.closest("tr"),p=S.prods.find(x=>x.id===tr.dataset.id);if(!p)return;const a=b?b.dataset.a:"edit";
+  if(a==="edit")return productForm(p);
+  if(a==="feat"||a==="active"){const col=a==="feat"?"is_featured":"is_active",val=a==="feat"?!p.is_featured:b.checked;
+   try{await q(sb.from("menu_products").update({[col]:val}).eq("id",p.id));p[col]=val;if(a==="feat")b.classList.toggle("on",val);toast(a==="feat"?(val?"Marcado como destacado":"Ya no es destacado"):(val?"Producto disponible":"Producto oculto del menú"))}
+   catch(err){if(a==="active")b.checked=!val;toast(fail(err),"err")}return}
+  if(a==="del"){if(!await confirmBox("Eliminar producto",`¿Eliminar «${p.name}»? Esta acción no se puede deshacer.`))return;
+   try{await q(sb.from("menu_products").delete().eq("id",p.id));S.prods=S.prods.filter(x=>x.id!==p.id);dropOldPhoto(p.image_url,p.id);toast("Producto eliminado");draw()}catch(err){toast(fail(err),"err")}}});
+}
+function field(id,label,inner,hint=""){return`<div class="fld" data-f="${id}"><label class="f" for="${id}">${label}</label>${inner}<div class="err"></div>${hint?`<div class="mut">${hint}</div>`:""}</div>`}
+function productForm(p){
+ const isNew=!p;
+ if(isNew&&!S.cats.length){toast("Primero crea una categoría.","err");location.hash="#/categorias";return}
+ p=p||{name:"",description:"",price:"",category_id:S.cats[0].id,is_active:true,is_featured:false,tag:"",label:"",color:"#b57a4d",image_url:null,sort_order:null};
+ let file=null,removed=false;
+ const nextOrder=cid=>Math.max(0,...S.prods.filter(x=>x.category_id===cid).map(x=>x.sort_order))+10;
+ const body=`<form id="pf" novalidate><div class="fg">
+  <div class="full">${field("pn","Nombre *",`<input id="pn" maxlength="80" value="${esc(p.name)}" placeholder="Ej. Latte helado">`)}</div>
+  <div class="full">${field("pd","Descripción",`<textarea id="pd" maxlength="300" placeholder="Breve descripción del producto">${esc(p.description)}</textarea>`)}</div>
+  ${field("pp","Precio (MXN) *",`<input id="pp" type="number" inputmode="decimal" min="0" max="99999" step="0.01" value="${esc(p.price)}" placeholder="0.00">`)}
+  ${field("pc","Categoría *",`<select id="pc">${S.cats.map(c=>`<option value="${c.id}"${c.id===p.category_id?" selected":""}>${esc(c.name)}${c.is_active?"":" (inactiva)"}</option>`).join("")}</select>`)}
+  <div class="full"><label class="f">Fotografía</label><div class="ph-prev"><div id="pv">${thumb(p.image_url)}</div><div style="flex:1"><input id="pfile" type="file" accept="image/jpeg,image/png,image/webp"><div class="mut" style="margin-top:5px">JPG, PNG o WebP. Se optimiza automáticamente.</div><button type="button" class="btn sm gh" id="prm" style="margin-top:4px;color:var(--dg)${p.image_url?"":";display:none"}">Quitar foto</button><div class="err" id="pfe" style="color:var(--dg);font-size:12px"></div></div></div></div>
+  ${field("pt","Etiqueta",`<select id="pt"><option value="">Sin etiqueta</option>${Object.entries(TAGS).map(([k,v])=>`<option value="${k}"${p.tag===k?" selected":""}>${v}</option>`).join("")}</select>`)}
+  ${field("pl","Texto corto (opcional)",`<input id="pl" maxlength="30" value="${esc(p.label||"")}" placeholder="Ej. Ahorras $10">`)}
+  ${field("pk","Color de la tarjeta",`<input id="pk" type="color" value="${esc(p.color)}">`)}
+  ${field("po","Orden",`<input id="po" type="number" step="10" value="${p.sort_order??nextOrder(p.category_id)}">`,"Menor número = aparece antes.")}
+ </div>
+ <label class="chk"><span class="sw"><input type="checkbox" id="pa"${p.is_active?" checked":""}><i></i></span><span>Disponible en el menú</span></label>
+ <label class="chk"><span class="sw"><input type="checkbox" id="pf2"${p.is_featured?" checked":""}><i></i></span><span>Producto destacado</span></label>
+ <div class="fa">${isNew?"":'<button type="button" class="btn gh" id="pdl" style="color:var(--dg);margin-right:auto">Eliminar</button>'}<button type="button" class="btn" id="pcx">Cancelar</button><button class="btn pri" id="psv">${isNew?"Agregar producto":"Guardar cambios"}</button></div></form>`;
+ const{m,close}=modal(isNew?"Agregar producto":"Editar producto",body,{wide:true});
+ const bad=(id,t)=>{const f=$(`[data-f=${id}]`,m);f.classList.toggle("bad",!!t);$(".err",f).textContent=t||""};
+ $("#pcx",m).onclick=close;
+ if(!isNew)$("#pdl",m).onclick=async()=>{if(!await confirmBox("Eliminar producto",`¿Eliminar «${p.name}»? Esta acción no se puede deshacer.`))return;try{await q(sb.from("menu_products").delete().eq("id",p.id));dropOldPhoto(p.image_url,p.id);await load();close();toast("Producto eliminado");rerender()}catch(err){toast(fail(err),"err")}};
+ if(isNew)$("#pc",m).onchange=e=>{$("#po",m).value=nextOrder(e.target.value)};
+ $("#pfile",m).onchange=e=>{const f=e.target.files[0];$("#pfe",m).textContent="";if(!f){file=null;return}const er=checkFile(f);if(er){$("#pfe",m).textContent=er;e.target.value="";file=null;return}file=f;removed=false;$("#pv",m).innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;$("#prm",m).style.display=""};
+ $("#prm",m).onclick=()=>{file=null;removed=true;$("#pfile",m).value="";$("#pv",m).innerHTML=thumb(null);$("#prm",m).style.display="none"};
+ $("#pf",m).addEventListener("submit",async e=>{e.preventDefault();
+  const name=$("#pn",m).value.trim(),desc=$("#pd",m).value.trim(),pr=$("#pp",m).value,label=$("#pl",m).value.trim();let ok=true;
+  const chk=(id,c,t)=>{bad(id,c?"":t);if(!c)ok=false};
+  chk("pn",name.length>0&&name.length<=80&&!/[<>"]/.test(name),name?"No uses los caracteres < > \"":"El nombre es obligatorio.");
+  chk("pd",desc.length<=300&&!/[<>"]/.test(desc),"Máximo 300 caracteres y sin < > \".");
+  chk("pp",pr!==""&&Number(pr)>=0&&Number(pr)<=99999,"Escribe un precio válido (0 a 99,999).");
+  chk("pc",!!$("#pc",m).value,"Elige una categoría.");
+  chk("pl",label.length<=30&&!/[<>"]/.test(label),"Máximo 30 caracteres y sin < > \".");
+  if(!ok){const f=$(".bad input,.bad select,.bad textarea",m);f&&f.focus();return}
+  const btn=$("#psv",m);btn.disabled=true;btn.textContent="Guardando…";
+  try{let url=removed?null:p.image_url;if(file)url=await uploadPhoto(file);
+   const row={name,description:desc,price:Math.round(Number(pr)*100)/100,category_id:$("#pc",m).value,image_url:url,is_active:$("#pa",m).checked,is_featured:$("#pf2",m).checked,tag:$("#pt",m).value||null,label:label||null,color:$("#pk",m).value,sort_order:parseInt($("#po",m).value||"0",10)||0};
+   if(isNew)await q(sb.from("menu_products").insert(row));else await q(sb.from("menu_products").update(row).eq("id",p.id));
+   if(!isNew&&p.image_url&&p.image_url!==url)dropOldPhoto(p.image_url,p.id);
+   await load();close();toast(isNew?"Producto agregado":"Producto actualizado");rerender()}
+  catch(err){toast(fail(err),"err");btn.disabled=false;btn.textContent=isNew?"Agregar producto":"Guardar cambios"}});
+ setTimeout(()=>$("#pn",m).focus(),50)}
+
+/* ---------- Categorías ---------- */
+function vCategorias(){
+ const cnt=id=>S.prods.filter(p=>p.category_id===id).length;
+ view.innerHTML=`<div class="ph"><div><h1>Categorías</h1><p class="sub">Define las secciones del menú y su orden.</p></div><button class="btn pri" id="nc">＋ Nueva categoría</button></div>
+ <div class="tw">${S.cats.length?S.cats.map((c,i)=>`<div class="cr" data-id="${c.id}"><div class="mv"><button data-a="up" aria-label="Subir"${i?"":" disabled"}>▲</button><button data-a="dn" aria-label="Bajar"${i<S.cats.length-1?"":" disabled"}>▼</button></div><div class="t"><b>${esc(c.name)}</b><div class="mut">${cnt(c.id)} producto${cnt(c.id)===1?"":"s"} · ${esc(c.slug)}</div></div><span class="bdg ${c.is_active?"ok":"off"}">${c.is_active?"Activa":"Oculta"}</span><label class="sw" title="Activa"><input type="checkbox" data-a="active" aria-label="Activa"${c.is_active?" checked":""}><i></i></label><button class="btn sm" data-a="edit">Editar</button><button class="btn sm gh" data-a="del" style="color:var(--dg)"${cnt(c.id)?' disabled title="Tiene productos asociados"':""}>Eliminar</button></div>`).join(""):'<div class="empty">Aún no hay categorías.</div>'}</div>
+ <p class="mut" style="margin-top:12px">Solo se pueden eliminar categorías sin productos. Al ocultar una categoría, sus productos dejan de verse en el menú.</p>`;
+ $("#nc").onclick=()=>catForm();
+ view.querySelector(".tw").addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const row=b.closest(".cr"),c=S.cats.find(x=>x.id===row.dataset.id),a=b.dataset.a,i=S.cats.indexOf(c);
+  try{
+   if(a==="edit")return catForm(c);
+   if(a==="active"){await q(sb.from("menu_categories").update({is_active:b.checked}).eq("id",c.id));c.is_active=b.checked;toast(b.checked?"Categoría activada":"Categoría oculta");return rerender()}
+   if(a==="up"||a==="dn"){const o=S.cats[i+(a==="up"?-1:1)];if(!o)return;let x=c.sort_order,y=o.sort_order;if(x===y){x=i*10;y=(i+(a==="up"?-1:1))*10}
+    await q(sb.from("menu_categories").update({sort_order:y}).eq("id",c.id));await q(sb.from("menu_categories").update({sort_order:x}).eq("id",o.id));await load();toast("Orden actualizado");return rerender()}
+   if(a==="del"){if(cnt(c.id))return;if(!await confirmBox("Eliminar categoría",`¿Eliminar la categoría «${c.name}»?`))return;await q(sb.from("menu_categories").delete().eq("id",c.id));S.cats=S.cats.filter(x=>x.id!==c.id);toast("Categoría eliminada");rerender()}
+  }catch(err){if(a==="active")b.checked=!b.checked;toast(fail(err),"err")}})}
+function catForm(c){
+ const isNew=!c;
+ const{m,close}=modal(isNew?"Nueva categoría":"Editar categoría",`<form id="cf" novalidate>${field("cn","Nombre *",`<input id="cn" maxlength="60" value="${esc(c?c.name:"")}" placeholder="Ej. Desayunos">`)}<div class="fa"><button type="button" class="btn" id="ccx">Cancelar</button><button class="btn pri" id="csv">Guardar</button></div></form>`);
+ $("#ccx",m).onclick=close;setTimeout(()=>$("#cn",m).focus(),50);
+ $("#cf",m).addEventListener("submit",async e=>{e.preventDefault();const name=$("#cn",m).value.trim(),f=$("[data-f=cn]",m);
+  const er=!name?"El nombre es obligatorio.":/[<>"]/.test(name)?"No uses los caracteres < > \"":S.cats.some(x=>x.name.toLowerCase()===name.toLowerCase()&&(!c||x.id!==c.id))?"Ya existe una categoría con ese nombre.":"";
+  f.classList.toggle("bad",!!er);$(".err",f).textContent=er;if(er)return;
+  const b=$("#csv",m);b.disabled=true;
+  try{if(isNew){let base=slugify(name)||"categoria",slug=base,n=2;while(S.cats.some(x=>x.slug===slug))slug=base+"-"+(n++);
+    await q(sb.from("menu_categories").insert({name,slug,sort_order:Math.max(0,...S.cats.map(x=>x.sort_order))+10}))}
+   else await q(sb.from("menu_categories").update({name}).eq("id",c.id));
+   await load();close();toast(isNew?"Categoría creada":"Categoría actualizada");rerender()}
+  catch(err){toast(fail(err),"err");b.disabled=false}})}
+
+/* ---------- Fotografías ---------- */
+async function vFotos(){
+ view.innerHTML=`<div class="ph"><div><h1>Fotografías</h1><p class="sub">Cambia la foto de cada producto y administra los archivos subidos.</p></div></div>
+ <section class="pnl"><h2>Foto de cada producto</h2><div class="pg" id="pg">${S.prods.map(p=>`<div class="pc" data-id="${p.id}">${thumb(p.image_url)}<div class="b"><b>${esc(p.name)}</b><span class="mut">${esc(catName(p.category_id))}</span><div class="row"><label class="btn sm" style="cursor:pointer">Cambiar<input type="file" class="hide" accept="image/jpeg,image/png,image/webp" data-a="file"></label>${p.image_url?'<button class="btn sm gh" data-a="rm" style="color:var(--dg)">Quitar</button>':""}</div></div></div>`).join("")||'<div class="empty">No hay productos.</div>'}</div></section>
+ <section class="pnl"><h2>Archivos en Supabase Storage</h2><div id="lib" class="mut">Cargando…</div></section>`;
+ $("#pg").addEventListener("change",async e=>{const inp=e.target.closest("[data-a=file]");if(!inp)return;const f=inp.files[0];if(!f)return;const er=checkFile(f);if(er)return toast(er,"err");
+  const p=S.prods.find(x=>x.id===inp.closest(".pc").dataset.id);toast("Subiendo fotografía…");
+  try{const url=await uploadPhoto(f);await q(sb.from("menu_products").update({image_url:url}).eq("id",p.id));const old=p.image_url;p.image_url=url;if(old)dropOldPhoto(old,p.id);toast("Fotografía actualizada");rerender()}catch(err){toast(fail(err),"err")}});
+ $("#pg").addEventListener("click",async e=>{const b=e.target.closest("[data-a=rm]");if(!b)return;const p=S.prods.find(x=>x.id===b.closest(".pc").dataset.id);
+  if(!await confirmBox("Quitar fotografía",`¿Quitar la foto de «${p.name}»?`,"Quitar"))return;
+  try{await q(sb.from("menu_products").update({image_url:null}).eq("id",p.id));const old=p.image_url;p.image_url=null;dropOldPhoto(old,p.id);toast("Fotografía quitada");rerender()}catch(err){toast(fail(err),"err")}});
+ try{const files=await q(sb.storage.from(BUCKET).list("products",{limit:200,sortBy:{column:"created_at",order:"desc"}}));
+  const items=(files||[]).filter(f=>f.name&&!f.name.startsWith("."));
+  const lib=$("#lib");if(!lib)return;lib.className="";
+  lib.innerHTML=items.length?items.map(f=>{const url=sb.storage.from(BUCKET).getPublicUrl("products/"+f.name).data.publicUrl,use=S.prods.filter(p=>p.image_url===url);
+   return`<div class="lib" data-n="${esc(f.name)}" data-u="${esc(url)}"><img src="${esc(url)}" alt="" loading="lazy"><div class="t"><b>${esc(f.name)}</b><span class="mut">${f.metadata&&f.metadata.size?Math.round(f.metadata.size/1024)+" KB · ":""}${use.length?"En uso: "+esc(use.map(x=>x.name).join(", ")):"Sin usar"}</span></div><button class="btn sm" data-a="cp">Copiar enlace</button><button class="btn sm gh" data-a="rmf" style="color:var(--dg)"${use.length?' disabled title="En uso por un producto"':""}>Eliminar</button></div>`}).join(""):'<div class="empty">Aún no hay archivos subidos. Las fotos originales del menú viven en el sitio; al cambiar una foto aquí se guarda en Storage.</div>';
+  lib.onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const row=b.closest(".lib");
+   if(b.dataset.a==="cp"){try{await navigator.clipboard.writeText(row.dataset.u);toast("Enlace copiado")}catch(x){toast("No se pudo copiar el enlace","err")}}
+   if(b.dataset.a==="rmf"){if(!await confirmBox("Eliminar archivo",`¿Eliminar ${row.dataset.n} del almacenamiento?`))return;try{const r=await sb.storage.from(BUCKET).remove(["products/"+row.dataset.n]);if(r.error)throw r.error;toast("Archivo eliminado");rerender()}catch(err){toast(fail(err),"err")}}}
+ }catch(err){const lib=$("#lib");if(lib)lib.textContent="No se pudo cargar la lista: "+fail(err)}}
+
+/* ---------- Configuración ---------- */
+function vConfig(){
+ const u=S.user,p=S.profile;
+ view.innerHTML=`<div class="ph"><div><h1>Configuración</h1><p class="sub">Tu cuenta y datos del menú.</p></div></div>
+ <div class="grid2"><div>
+ <section class="pnl"><h2>Perfil</h2><form id="pf3" novalidate>${field("fn","Nombre para mostrar",`<input id="fn" maxlength="80" value="${esc(p.full_name||"")}" placeholder="Tu nombre">`)}<div class="fld"><label class="f">Correo</label><input value="${esc(u.email)}" disabled></div><button class="btn pri">Guardar perfil</button></form></section>
+ <section class="pnl"><h2>Cambiar contraseña</h2><form id="pw" novalidate>${field("n1","Nueva contraseña",`<input id="n1" type="password" autocomplete="new-password" minlength="8">`,"Mínimo 8 caracteres.")}${field("n2","Repite la contraseña",`<input id="n2" type="password" autocomplete="new-password">`)}<button class="btn pri">Actualizar contraseña</button></form></section></div>
+ <div><section class="pnl"><h2>Tu menú</h2><div class="qa"><a class="btn" href="/" target="_blank" rel="noopener">Abrir menú público ↗</a></div>
+ <p class="mut" style="margin-top:14px">Productos, categorías, precios, descripciones, fotos y disponibilidad se editan aquí y se ven de inmediato en el menú.</p>
+ <p class="mut" style="margin-top:10px">Siguen configurándose en el código del sitio: el número de WhatsApp (<code>WHATSAPP</code>) y el Especial del día (<code>ESPECIAL</code>).</p></section>
+ <section class="pnl"><h2>Resumen</h2><p class="mut">${S.prods.length} productos · ${S.cats.length} categorías · proyecto Supabase «cafeteria-9»</p></section></div></div>`;
+ $("#pf3").addEventListener("submit",async e=>{e.preventDefault();const n=$("#fn").value.trim(),f=$("[data-f=fn]");const er=n.length>80?"Máximo 80 caracteres.":"";f.classList.toggle("bad",!!er);$(".err",f).textContent=er;if(er)return;
+  try{await q(sb.from("admin_profiles").update({full_name:n||null}).eq("id",u.id));p.full_name=n||null;$("#who").textContent=n||u.email;toast("Perfil guardado")}catch(err){toast(fail(err),"err")}});
+ $("#pw").addEventListener("submit",async e=>{e.preventDefault();const a=$("#n1").value,b=$("#n2").value;
+  const e1=a.length<8?"Mínimo 8 caracteres.":"",e2=a!==b?"Las contraseñas no coinciden.":"";
+  [["n1",e1],["n2",e1?"":e2]].forEach(([id,t])=>{const f=$(`[data-f=${id}]`);f.classList.toggle("bad",!!t);$(".err",f).textContent=t});if(e1||e2)return;
+  try{await q(sb.auth.updateUser({password:a}));$("#pw").reset();toast("Contraseña actualizada")}catch(err){toast(fail(err),"err")}})}
+
+const VIEWS={inicio:vInicio,productos:vProductos,categorias:vCategorias,fotos:vFotos,config:vConfig};
+sb.auth.getSession().then(({data})=>{if(!data.session)show("login")});
+</script>
+</body>
+</html>
