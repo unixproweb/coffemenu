@@ -262,6 +262,13 @@ $("#wa").onclick=()=>{
  const nm=$("#nm").value.trim(),nt=$("#nt").value.trim();
  const msg=buildMsg(nm,nt);
  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+ /* Registro del pedido en Supabase (CRM). Corre DESPUÉS de abrir WhatsApp y en segundo plano: nunca bloquea ni cambia el envío. */
+ try{
+  const its=[];
+  ITEMS.forEach((it,k)=>{const n=q[k]||0;if(n)its.push({product_id:it.id||null,name:it.n,unit_price:it.p,quantity:n})});
+  cust.forEach(c=>its.push({product_id:ITEMS[c.k].id||null,name:ITEMS[c.k].n,unit_price:c.price,quantity:c.n,detail:c.desc}));
+  fetch(SB_URL+"/rest/v1/rpc/create_whatsapp_order",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_name:nm,p_phone:null,p_table:String(tableOk),p_notes:nt||null,p_items:its})}).then(r=>{if(!r.ok)console.warn("Pedido no registrado en el CRM:",r.status)}).catch(e=>console.warn("Pedido no registrado en el CRM:",e));
+ }catch(e){console.warn("Pedido no registrado en el CRM:",e)}
 };
 
 /* ===== Personalización de bebidas ===== */
